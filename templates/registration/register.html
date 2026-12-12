@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register | FoodLoop{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:520px;margin:30px auto">
+    <h1>Create Your Account</h1>
+    <p>Join the FoodLoop community.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+                <small>{{ field.help_text|safe }}</small>
+            {% endif %}
+            {% for error in field.errors %}
+                <p style="color:#b42318">{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+        <button class="btn" type="submit">Create Account</button>
+    </form>
+    <p>Already registered? <a href="{% url 'login' %}">Login</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete Donation | FoodLoop{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:600px;margin:auto">
+    <h1>Delete Donation?</h1>
+    <p>Are you sure you want to delete <strong>{{ donation.title }}</strong>?</p>
+    <p>This will also delete its associated food requests.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, Delete</button>
+        <a class="btn btn-secondary" href="{% url 'donation_list' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

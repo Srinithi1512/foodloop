@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | FoodLoop{% endblock %}
+
+{% block content %}
+<h1>Hello, {{ user.username }}! 👋</h1>
+<p>Welcome to your FoodLoop dashboard.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+    <div class="panel">
+        <h3>🍱 My Donations</h3>
+        <p style="font-size:2rem">{{ donation_count }}</p>
+        <a href="{% url 'donation_list' %}">Browse donations</a>
+    </div>
+    <div class="panel">
+        <h3>🤝 My Requests</h3>
+        <p style="font-size:2rem">{{ request_count }}</p>
+        <a href="{% url 'request_list' %}">View requests</a>
+    </div>
+    <div class="panel">
+        <h3>📬 Incoming Requests</h3>
+        <p style="font-size:2rem">{{ incoming_count }}</p>
+        <a href="{% url 'request_list' %}">Manage requests</a>
+    </div>
+</div>
+
+<section class="panel">
+    <h2>Your Donations</h2>
+    <p><a class="btn" href="{% url 'donation_create' %}">+ Add a Donation</a></p>
+    {% for donation in my_donations %}
+        <p>
+            <strong>{{ donation.title }}</strong>
+            — {{ donation.get_status_display }}
+            | {{ donation.quantity }} units
+            <a href="{% url 'donation_edit' donation.id %}">Edit</a>
+        </p>
+    {% empty %}
+        <p>You have not shared any food yet.</p>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h2>Your Recent Requests</h2>
+    {% for item in my_requests|slice:":5" %}
+        <p>
+            {{ item.donation.title }} —
+            {{ item.get_status_display }}
+        </p>
+    {% empty %}
+        <p>You have not requested food yet.</p>
+    {% endfor %}
+</section>
+
+{% if user.is_staff %}
+<section class="panel">
+    <h2>Administrator Tools</h2>
+    <p>You have staff access to manage FoodLoop records.</p>
+    <a class="btn" href="{% url 'admin:index' %}">Open Django Admin</a>
+</section>
+{% endif %}
+{% endblock %}

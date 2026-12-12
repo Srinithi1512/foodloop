@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}FoodLoop | Share Food, Share Hope{% endblock %}
+
+{% block content %}
+<section class="panel" style="padding:45px 25px;text-align:center;background:linear-gradient(135deg,#e5f8e9,#fff5d9)">
+    <h1 style="font-size:clamp(2rem,5vw,3.5rem);color:#174d36">Good Food. Shared Hope. 🌱</h1>
+    <p style="font-size:1.15rem;max-width:650px;margin:15px auto">
+        FoodLoop connects people with surplus food to people who need it.
+        Share good food, reduce waste, and build a caring community.
+    </p>
+    <a class="btn" href="{% url 'donation_list' %}">Explore Food Donations</a>
+    {% if user.is_authenticated %}
+        <a class="btn btn-secondary" href="{% url 'donation_create' %}">Share Food</a>
+    {% else %}
+        <a class="btn btn-secondary" href="{% url 'register' %}">Join FoodLoop</a>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h2>How FoodLoop Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div><h3>🍲 1. Share</h3><p>Publish details about surplus food and its pickup location.</p></div>
+        <div><h3>🤝 2. Request</h3><p>Browse available donations and request the amount you need.</p></div>
+        <div><h3>🌍 3. Reduce Waste</h3><p>Coordinate collection and help good food reach people.</p></div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Ready to make a difference?</h2>
+    <p>Create an account to share food, make requests, and track your activity.</p>
+    <a class="btn" href="{% url 'dashboard' %}">Open Dashboard</a>
+</section>
+{% endblock %}

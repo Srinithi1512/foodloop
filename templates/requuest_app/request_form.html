@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Request Food | FoodLoop{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:650px;margin:auto">
+    <h1>Request: {{ donation.title }}</h1>
+    <p>{{ donation.description }}</p>
+    <p><strong>Available quantity:</strong> {{ donation.quantity }}</p>
+    <p><strong>Pickup location:</strong> {{ donation.pickup_location }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="requested_quantity">Quantity you need</label>
+        <input class="form-control" type="number" id="requested_quantity"
+               name="requested_quantity" min="1" max="{{ donation.quantity }}"
+               value="1" required>
+        <label for="message">Message (optional)</label>
+        <textarea class="form-control" id="message" name="message" rows="4"
+                  placeholder="Add a message for the donor"></textarea>
+        <button class="btn" type="submit">Send Request</button>
+        <a class="btn btn-secondary" href="{% url 'donation_list' %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Available Food | FoodLoop{% endblock %}
+{% block content %}
+<h1>Available Food Donations 🍎</h1>
+<p>Browse donations that are available for collection.</p>
+
+{% if user.is_authenticated %}
+    <p><a class="btn" href="{% url 'donation_create' %}">+ Share Food</a></p>
+{% endif %}
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+{% for donation in donations %}
+    <article class="panel">
+        <h2>{{ donation.title }}</h2>
+        <p>{{ donation.description }}</p>
+        <p><strong>Category:</strong> {{ donation.get_category_display }}</p>
+        <p><strong>Quantity:</strong> {{ donation.quantity }}</p>
+        <p><strong>Expiry date:</strong> {{ donation.expiry_date }}</p>
+        <p><strong>Pickup:</strong> {{ donation.pickup_location }}</p>
+        <p><strong>Shared by:</strong> {{ donation.donor.username }}</p>
+
+        {% if user.is_authenticated and user != donation.donor %}
+            <a class="btn" href="{% url 'request_create' donation.id %}">Request Food</a>
+        {% elif not user.is_authenticated %}
+            <a class="btn" href="{% url 'login' %}">Login to Request</a>
+        {% endif %}
+
+        {% if user == donation.donor or user.is_staff %}
+            <a class="btn btn-secondary" href="{% url 'donation_edit' donation.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'donation_delete' donation.id %}">Delete</a>
+        {% endif %}
+    </article>
+{% empty %}
+    <div class="panel">
+        <h3>No available donations yet</h3>
+        <p>Be the first person to share food with your community.</p>
+    </div>
+{% endfor %}
+</div>
+{% endblock %}

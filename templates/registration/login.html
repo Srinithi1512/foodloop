@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login | FoodLoop{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:480px;margin:30px auto">
+    <h1>Welcome Back</h1>
+    <p>Log in to your FoodLoop account.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="id_username">Username</label>
+        <input class="form-control" id="id_username" type="text"
+               name="username" autocomplete="username" required autofocus>
+        <label for="id_password">Password</label>
+        <input class="form-control" id="id_password" type="password"
+               name="password" autocomplete="current-password" required>
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn" type="submit">Login</button>
+    </form>
+    <p>New to FoodLoop? <a href="{% url 'register' %}">Create an account</a></p>
+</div>
+{% endblock %}

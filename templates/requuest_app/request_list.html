@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Food Requests | FoodLoop{% endblock %}
+{% block content %}
+<h1>Food Requests</h1>
+
+<section class="panel">
+    <h2>Requests for Your Donations</h2>
+    {% for item in incoming %}
+        <div style="border-bottom:1px solid #ddd;padding:14px 0">
+            <h3>{{ item.donation.title }}</h3>
+            <p>Requested by: {{ item.requester.username }}</p>
+            <p>Quantity: {{ item.requested_quantity }}</p>
+            <p>Message: {{ item.message|default:"No message" }}</p>
+            <p>Status: <strong>{{ item.get_status_display }}</strong></p>
+            {% if item.status == "pending" %}
+                <form method="post" action="{% url 'request_update_status' item.id %}" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="approved">
+                    <button class="btn" type="submit">Approve</button>
+                </form>
+                <form method="post" action="{% url 'request_update_status' item.id %}" style="display:inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="rejected">
+                    <button class="btn btn-danger" type="submit">Reject</button>
+                </form>
+            {% elif item.status == "approved" %}
+                <form method="post" action="{% url 'request_update_status' item.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="completed">
+                    <button class="btn" type="submit">Mark Completed</button>
+                </form>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No one has requested your donations yet.</p>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <h2>Food You Have Requested</h2>
+    {% for item in outgoing %}
+        <div style="border-bottom:1px solid #ddd;padding:14px 0">
+            <h3>{{ item.donation.title }}</h3>
+            <p>Donor: {{ item.donation.donor.username }}</p>
+            <p>Quantity: {{ item.requested_quantity }}</p>
+            <p>Status: <strong>{{ item.get_status_display }}</strong></p>
+        </div>
+    {% empty %}
+        <p>You have not requested any food yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
